@@ -1,0 +1,7 @@
+# Desired end-effector linear velocity in the DH base frame, m/s
+geometry_msgs/Vector3 linear_velocity
+---
+# Joint velocities [joint1, joint2, joint3, joint4] in rad/s
+float64[] joint_velocities
+bool success
+string message

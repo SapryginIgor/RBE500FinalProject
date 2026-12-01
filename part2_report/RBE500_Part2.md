@@ -63,8 +63,7 @@ ros2 service call /inverse_velocity_kinematics omx_interfaces/srv/EEToJointVeloc
 ros2 service call /forward_velocity_kinematics omx_interfaces/srv/JointToEEVelocity "{joint_velocities: [0.0636, 0.0, 0.0, 0.0]}"
 ```
 
-![Terminal: inverse velocity service call and response](images/inverse_velocity_call.png)
-![Terminal: forward velocity service call and response](images/forward_velocity_call.png)
+![Terminal: inverse and forward velocity service calls and responses](images/velocity_service_calls.png)
 
 
 ## 2. Incremental position references
@@ -130,7 +129,7 @@ Starting from the home pose, the end effector moved 200.6 mm along +y at 20.0 mm
 
 *Figure 2: An earlier version that sent 100 ms trajectory goals (10 mm/s for 10 s). The arm lagged behind q_ref and the end effector dipped up to 18 mm in z; see Design decisions.*
 
-The video of the straight-line motion is submitted separately. **[Add the video file name here.]**
+The video of the straight-line motion is submitted separately.
 
 ## Design decisions
 

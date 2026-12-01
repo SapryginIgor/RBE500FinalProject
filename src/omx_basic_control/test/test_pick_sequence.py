@@ -9,9 +9,9 @@ from action_msgs.msg import GoalStatus
 from control_msgs.action import FollowJointTrajectory, GripperCommand
 from omx_interfaces.srv import ComputeIK
 
-from omx_basic_control.forward import compute_fk
-from omx_basic_control.inverse import compute_ik
-from omx_basic_control.omx_basic_control import RobotController, GRIPPER_OPEN, GRIPPER_CLOSED
+from omx_basic_control.part1.forward import compute_fk
+from omx_basic_control.part1.inverse import compute_ik
+from omx_basic_control.part1.omx_basic_control import RobotController, GRIPPER_OPEN, GRIPPER_CLOSED
 
 
 class PickSequenceTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class PickSequenceTests(unittest.TestCase):
             future = Future()
             future.set_result(response)
             self.node.ik_client.call_async = Mock(return_value=future)
-            with patch('omx_basic_control.omx_basic_control.rclpy.spin_until_future_complete'):
+            with patch('omx_basic_control.part1.omx_basic_control.rclpy.spin_until_future_complete'):
                 with self.assertRaises(RuntimeError):
                     RobotController.request_ik(self.node, [0.2, 0.0, 0.1], [0.5]*4)
 

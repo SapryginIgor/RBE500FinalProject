@@ -29,8 +29,7 @@ def dh_transform(a, theta, d, alpha):
     ], dtype=float)
     return An
 
-
-def forward_kinematics(joint_angles):
+def build_DH_matrix(joint_angles):
     if len(joint_angles) != 4 or not np.all(np.isfinite(joint_angles)):
         raise ValueError('Expected four finite joint angles')
     q1, q2, q3, q4 = joint_angles
@@ -47,14 +46,28 @@ def forward_kinematics(joint_angles):
                math.pi - math.asin(l2/r) + q3, q4]
     d_l = [l1, 0, 0, 0]
     alpha_l = [math.pi/2, 0, 0, 0]
+    DH_matrix = np.column_stack([a_l, theta_l, d_l, alpha_l])
+    return DH_matrix
 
-    A1 = dh_transform(a_l[0], theta_l[0], d_l[0], alpha_l[0])
-    A2 = dh_transform(a_l[1], theta_l[1], d_l[1], alpha_l[1])
-    A3 = dh_transform(a_l[2], theta_l[2], d_l[2], alpha_l[2])
-    A4 = dh_transform(a_l[3], theta_l[3], d_l[3], alpha_l[3])
-    Tf = A1 @ A2 @ A3 @ A4
+def get_DH_frames(DH_matrix):
+    frames = []
+    Tf = np.eye(4)
+    frames.append(Tf)
+    for i in range(DH_matrix.shape[0]):
+        a, theta, d, alpha = DH_matrix[i]
+        A_i = dh_transform(a, theta, d, alpha)
+        Tf = Tf @ A_i
+        frames.append(Tf)
+    return frames
+
+
+
+
+def forward_kinematics(joint_angles):
+    DH_matrix = build_DH_matrix(joint_angles)
+    frames = get_DH_frames(DH_matrix)
+    Tf = frames[-1]
     return Tf
-
 
 def compute_fk(joint_angles):
     # Input: ROS radians. Output: base-to-tip DH pose, in meters.

@@ -1,0 +1,8 @@
+# Joint velocities [joint1, joint2, joint3, joint4] in rad/s
+float64[] joint_velocities
+---
+# End-effector velocity in the DH base frame, at the robot's current pose
+geometry_msgs/Vector3 linear_velocity    # m/s
+geometry_msgs/Vector3 angular_velocity   # rad/s
+bool success
+string message

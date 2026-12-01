@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from omx_basic_control.forward import compute_fk
+from omx_basic_control.part1.forward import compute_fk
 
 
 def translation(x, y, z):

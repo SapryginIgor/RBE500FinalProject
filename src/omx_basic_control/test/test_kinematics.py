@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from omx_basic_control.forward import forward_kinematics
-from omx_basic_control.inverse import inverse_kinematics
+from omx_basic_control.part1.forward import forward_kinematics
+from omx_basic_control.part1.inverse import inverse_kinematics
 
 
 def tool_quaternion(q):

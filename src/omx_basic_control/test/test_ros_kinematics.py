@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 from builtin_interfaces.msg import Time
 
-from omx_basic_control.forward import forward_kinematics, compute_fk, ros_to_dh_angles, pose_message
-from omx_basic_control.inverse import quaternion_rotation, compute_ik, dh_to_ros_angles
+from omx_basic_control.part1.forward import forward_kinematics, compute_fk, ros_to_dh_angles, pose_message
+from omx_basic_control.part1.inverse import quaternion_rotation, compute_ik, dh_to_ros_angles
 
 
 def tool_quaternion(q):
